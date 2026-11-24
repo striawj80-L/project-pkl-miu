@@ -53,4 +53,18 @@ class HomePageTest extends TestCase
             ->assertOk()
             ->assertSee('Pilihan Solusi Sesuai Kebutuhan Pabrik');
     }
+
+    public function test_footer_provides_the_login_dialog_form(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-login-open', false)
+            ->assertSee('Login</button>', false)
+            ->assertSee('<dialog', false)
+            ->assertSee('id="footer-login-dialog"', false)
+            ->assertSee('Silahkan Masuk')
+            ->assertSee('name="email"', false)
+            ->assertSee('name="password"', false)
+            ->assertSee('Form ini belum terhubung ke autentikasi.');
+    }
 }

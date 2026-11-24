@@ -1,7 +1,51 @@
 document.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('btnAlert');
+    const loginDialog = document.querySelector('[data-login-dialog]');
+    const loginOpenButton = document.querySelector('[data-login-open]');
+    const loginCloseButton = document.querySelector('[data-login-close]');
+    const loginSubmitButton = document.querySelector('[data-login-submit]');
+    const loginStatus = document.getElementById('footer-login-status');
     const menuButton = document.querySelector('[data-menu-toggle]');
     const mobileMenu = document.getElementById('primary-navigation');
+
+    if (
+        loginDialog instanceof HTMLDialogElement
+        && loginOpenButton instanceof HTMLButtonElement
+        && loginCloseButton instanceof HTMLButtonElement
+    ) {
+        loginOpenButton.addEventListener('click', () => {
+            loginDialog.showModal();
+        });
+
+        loginCloseButton.addEventListener('click', () => {
+            loginDialog.close();
+            loginOpenButton.focus();
+        });
+
+        loginDialog.addEventListener('click', (event) => {
+            if (event.target === loginDialog) {
+                loginDialog.close();
+                loginOpenButton.focus();
+            }
+        });
+
+        loginDialog.addEventListener('close', () => {
+            loginOpenButton.focus();
+        });
+
+        loginDialog.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                loginDialog.close();
+            }
+        });
+
+        if (loginSubmitButton instanceof HTMLButtonElement && loginStatus) {
+            loginSubmitButton.addEventListener('click', () => {
+                loginStatus.textContent = 'Login belum dapat diproses karena autentikasi belum diaktifkan.';
+            });
+        }
+    }
 
     if (btn) {
         btn.addEventListener('click', () => {

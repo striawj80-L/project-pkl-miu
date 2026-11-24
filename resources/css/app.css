@@ -1058,6 +1058,7 @@ body {
 }
 
 .site-footer__information a,
+.site-footer__login,
 .site-footer__products a,
 .site-footer__contact a,
 .site-footer__contact address {
@@ -1069,11 +1070,155 @@ body {
 }
 
 .site-footer__information a:hover,
+.site-footer__login:hover,
 .site-footer__products a:hover,
 .site-footer__contact a:hover {
     color: #07528a;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+.site-footer__login {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+.site-footer__login:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid #3984bf;
+    outline-offset: 3px;
+}
+
+.footer-login-dialog {
+    width: min(420px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100% - 32px);
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    color: #17212b;
+}
+
+.footer-login-dialog::backdrop {
+    background: rgba(18, 30, 48, 0.56);
+    backdrop-filter: blur(4px);
+}
+
+.footer-login-dialog__card {
+    position: relative;
+    box-sizing: border-box;
+    padding: 24px 26px 22px;
+    border: 1px solid #7da8ff;
+    border-radius: 17px;
+    background: linear-gradient(155deg, #a9c8fb 0%, #d5e1f3 52%, #f2f0eb 100%);
+    box-shadow: 0 22px 60px rgba(11, 35, 75, 0.24);
+}
+
+.footer-login-dialog__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.56);
+    color: #263b56;
+    cursor: pointer;
+}
+
+.footer-login-dialog__close:hover {
+    background: #fff;
+}
+
+.footer-login-dialog__close:focus-visible,
+.footer-login-dialog__submit:focus-visible {
+    outline: 3px solid #3984bf;
+    outline-offset: 3px;
+}
+
+.footer-login-dialog__close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.footer-login-dialog__eyebrow {
+    margin: 0 0 26px;
+    color: #526b83;
+    font-size: 0.78rem;
+}
+
+.footer-login-dialog__card h2 {
+    margin: 0 0 18px;
+    color: #17212b;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.footer-login-dialog__form {
+    display: grid;
+    gap: 7px;
+}
+
+.footer-login-dialog__form label {
+    margin-top: 3px;
+    color: #263746;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.footer-login-dialog__form input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid rgba(37, 73, 124, 0.16);
+    border-radius: 2px;
+    background: #fff;
+    color: #17212b;
+    font: inherit;
+    font-size: 0.88rem;
+}
+
+.footer-login-dialog__form input:focus {
+    border-color: #3984bf;
+    outline: 2px solid rgba(57, 132, 191, 0.2);
+}
+
+.footer-login-dialog__submit {
+    min-height: 42px;
+    margin-top: 7px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #07528a;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.footer-login-dialog__submit:hover {
+    transform: translateY(-1px);
+    background: #063f69;
+}
+
+.footer-login-dialog__status {
+    margin: 2px 0 0;
+    color: #46596f;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    text-align: center;
 }
 
 .site-footer__contact address,
@@ -2420,6 +2565,10 @@ a.contact-detail:hover .contact-detail__icon {
     .site-footer__contact address,
     .site-footer__contact a {
         font-size: 0.74rem;
+    }
+
+    .footer-login-dialog__card {
+        padding: 22px 20px 20px;
     }
 
     .home-hero {

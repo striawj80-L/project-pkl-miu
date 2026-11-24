@@ -16,6 +16,7 @@
             <a href="{{ route('about') }}">About Us</a>
             <a href="{{ route('home') }}#faq-title">FAQs</a>
             <a href="{{ route('contact') }}">Contact Us</a>
+            <button class="site-footer__login" type="button" aria-haspopup="dialog" aria-controls="footer-login-dialog" data-login-open>Login</button>
         </nav>
 
         <nav class="site-footer__products" aria-label="Product">
@@ -50,4 +51,29 @@
 
         <p class="site-footer__copyright">Copyright &copy; {{ now()->year }} PT. Mitra Inovasi Unggul</p>
     </div>
+
+    <dialog class="footer-login-dialog" id="footer-login-dialog" aria-labelledby="footer-login-title" aria-describedby="footer-login-status" data-login-dialog>
+        <div class="footer-login-dialog__card">
+            <button class="footer-login-dialog__close" type="button" aria-label="Tutup form login" data-login-close>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <p class="footer-login-dialog__eyebrow">Login Form</p>
+            <h2 id="footer-login-title">Silahkan Masuk</h2>
+            <form class="footer-login-dialog__form" data-login-form>
+                <label for="footer-login-name">Nama</label>
+                <input id="footer-login-name" name="name" type="text" autocomplete="name" required autofocus>
+
+                <label for="footer-login-email">Email</label>
+                <input id="footer-login-email" name="email" type="email" placeholder="nama@perusahaan.com" autocomplete="username" required>
+
+                <label for="footer-login-password">Password</label>
+                <input id="footer-login-password" name="password" type="password" autocomplete="current-password" required>
+
+                <button class="footer-login-dialog__submit" type="button" data-login-submit>Masuk</button>
+                <p class="footer-login-dialog__status" id="footer-login-status" role="status">Form ini belum terhubung ke autentikasi.</p>
+            </form>
+        </div>
+    </dialog>
 </footer>
