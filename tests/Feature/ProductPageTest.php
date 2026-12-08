@@ -2,12 +2,18 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\ProductSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ProductPageTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_product_and_testimonial_page_renders_assets_and_contact_links(): void
     {
+        $this->seed(ProductSeeder::class);
+
         $response = $this->get(route('product'));
 
         $response
@@ -20,7 +26,7 @@ class ProductPageTest extends TestCase
             ->assertSee('Capabilities')
             ->assertSee(route('home').'#faq-title', false)
             ->assertSee('All Product')
-            ->assertSee(route('product').'#product-details-cn-app', false)
+            ->assertSee(route('products.show', 'cn-app'), false)
             ->assertSee(route('about').'#commitment', false)
             ->assertSee('aria-current="page"', false)
             ->assertSee('data-product-select="inventory"', false)
@@ -49,9 +55,9 @@ class ProductPageTest extends TestCase
             ->assertSee(asset('images/foto-snoop-dog.png'), false)
             ->assertSee(asset('images/foto-napoleon.png'), false)
             ->assertSee('aria-label="Product"', false)
-            ->assertSee(route('product').'#product-details-inventory', false)
-            ->assertSee(route('product').'#product-details-cn-app', false)
-            ->assertSee(route('product').'#product-details-internal-app', false)
+            ->assertSee(route('products.show', 'inventory'), false)
+            ->assertSee(route('products.show', 'cn-app'), false)
+            ->assertSee(route('products.show', 'internal-app'), false)
             ->assertSee('Fitur untuk Setiap Proses Bisnis')
             ->assertSee('role="tablist"', false)
             ->assertSee('data-solution-tab="purchasing"', false)

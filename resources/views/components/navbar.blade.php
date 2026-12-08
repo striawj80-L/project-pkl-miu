@@ -46,13 +46,14 @@
             </a>
             <ul class="site-nav__submenu" id="product-submenu">
                 <li><a href="{{ route('product') }}#product">All Product</a></li>
-                <li><a href="{{ route('product') }}#product-details-inventory">IT Inventory (ERP)</a></li>
-                <li><a href="{{ route('product') }}#product-details-cn-app">CN App</a></li>
-                <li><a href="{{ route('product') }}#product-details-internal-app">Basic Internal App</a></li>
+                <li><a href="{{ route('products.show', 'inventory') }}">IT Inventory (ERP)</a></li>
+                <li><a href="{{ route('products.show', 'cn-app') }}">CN App</a></li>
+                <li><a href="{{ route('products.show', 'internal-app') }}">Basic Internal App</a></li>
             </ul>
         </div>
         <a href="{{ route('contact') }}" @class(['is-active' => $active === 'contact']) @if ($active === 'contact') aria-current="page" @endif>
             Contact
         </a>
+        <a href="{{ route('blog.index') }}">Blog</a>
     </div>
 </nav>

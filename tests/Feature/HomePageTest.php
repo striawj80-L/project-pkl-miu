@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class HomePageTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_home_page_is_the_default_page_and_shows_its_content_and_assets(): void
     {
         $response = $this->get(route('home'));
@@ -65,6 +68,7 @@ class HomePageTest extends TestCase
             ->assertSee('Silahkan Masuk')
             ->assertSee('name="email"', false)
             ->assertSee('name="password"', false)
-            ->assertSee('Form ini belum terhubung ke autentikasi.');
+            ->assertSee('action="'.route('login.submit').'"', false)
+            ->assertSee(route('register'), false);
     }
 }

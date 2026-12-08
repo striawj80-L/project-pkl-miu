@@ -1,0 +1,55 @@
+erDiagram
+    users ||--o{ blog_posts : menulis
+    users ||--o{ testimonials : mengirim
+    products o|--o{ testimonials : menerima
+
+    users {
+        bigint id PK
+        varchar name
+        varchar email UK
+        timestamp email_verified_at "nullable"
+        varchar password
+        varchar role "user or admin"
+        varchar remember_token "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+
+    products {
+        bigint id PK
+        varchar title
+        int stock "legacy field"
+        varchar slug UK
+        text description
+        longtext details "nullable"
+        varchar image_path "nullable"
+        boolean is_published
+        int sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    blog_posts {
+        bigint id PK
+        bigint user_id FK
+        varchar title "150 characters"
+        varchar slug UK
+        text excerpt "nullable"
+        longtext content
+        varchar cover_image_path "nullable"
+        boolean is_published "default false"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+
+    testimonials {
+        bigint id PK
+        bigint user_id FK
+        bigint product_id FK "nullable"
+        tinyint rating
+        text content
+        varchar company "nullable"
+        varchar status "pending, approved, rejected"
+        timestamp created_at
+        timestamp updated_at
+    }

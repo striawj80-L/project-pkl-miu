@@ -1,0 +1,25 @@
+flowchart LR
+    admin["ADMIN<br/>(Pengelola MIU)"]
+    user["PENGGUNA<br/>(Login dan kirim testimoni)"]
+    visitor["PENGUNJUNG"]
+    system(("Sistem Landing Page MIU"))
+
+    admin -->|"Kredensial admin<br/>Kelola produk, blog, dan moderasi testimoni"| system
+    system -->|"Status login dan hasil pengelolaan"| admin
+    user -->|"Data registrasi/login<br/>Testimoni dan rating"| system
+    system -->|"Status akun dan status moderasi"| user
+    visitor -->|"Permintaan halaman, produk, atau artikel"| system
+    system -->|"Produk, artikel, dan testimoni yang disetujui"| visitor
+
+    note["Rancangan sistem: pendaftaran/login, CRUD admin, dan moderasi testimoni."]
+
+    classDef admin fill:#dbeafe,stroke:#60a5fa,stroke-width:2px,color:#1e3a8a
+    classDef system fill:#dcfce7,stroke:#4ade80,stroke-width:2px,color:#14532d
+    classDef user fill:#ede9fe,stroke:#8b5cf6,stroke-width:2px,color:#4c1d95
+    classDef visitor fill:#fef3c7,stroke:#fbbf24,stroke-width:2px,color:#78350f
+    classDef note fill:#fff7ed,stroke:#fb923c,color:#7c2d12
+    class admin admin
+    class system system
+    class user user
+    class visitor visitor
+    class note note

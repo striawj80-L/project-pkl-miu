@@ -3,8 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginDialog = document.querySelector('[data-login-dialog]');
     const loginOpenButton = document.querySelector('[data-login-open]');
     const loginCloseButton = document.querySelector('[data-login-close]');
-    const loginSubmitButton = document.querySelector('[data-login-submit]');
-    const loginStatus = document.getElementById('footer-login-status');
     const menuButton = document.querySelector('[data-menu-toggle]');
     const mobileMenu = document.getElementById('primary-navigation');
 
@@ -13,6 +11,10 @@ document.addEventListener('DOMContentLoaded', () => {
         && loginOpenButton instanceof HTMLButtonElement
         && loginCloseButton instanceof HTMLButtonElement
     ) {
+        if (loginDialog.hasAttribute('data-login-autopen')) {
+            loginDialog.showModal();
+        }
+
         loginOpenButton.addEventListener('click', () => {
             loginDialog.showModal();
         });
@@ -40,11 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        if (loginSubmitButton instanceof HTMLButtonElement && loginStatus) {
-            loginSubmitButton.addEventListener('click', () => {
-                loginStatus.textContent = 'Login belum dapat diproses karena autentikasi belum diaktifkan.';
-            });
-        }
     }
 
     if (btn) {

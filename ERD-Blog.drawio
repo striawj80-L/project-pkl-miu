@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T10:25:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="erd-blog" name="ERD Blog">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ERD Sistem Blog MIU" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="270" y="35" width="460" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="&lt;div style=&quot;font-size:18px;font-weight:bold;text-align:center;padding:8px;background-color:#dbeafe;border-bottom:1px solid #93c5fd;&quot;&gt;users&lt;/div&gt;&lt;div style=&quot;padding:10px;line-height:1.8;&quot;&gt;PK &amp;nbsp; id : bigint&lt;br&gt;name : varchar(255)&lt;br&gt;UQ &amp;nbsp; email : varchar(255)&lt;br&gt;email_verified_at : timestamp, nullable&lt;br&gt;password : varchar(255)&lt;br&gt;role : varchar, default user&lt;br&gt;remember_token : varchar(100), nullable&lt;br&gt;created_at : timestamp, nullable&lt;br&gt;updated_at : timestamp, nullable&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#60a5fa;strokeWidth=2;align=left;verticalAlign=top;spacing=0;fontSize=13;fontColor=#1f2937;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="145" width="365" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="blog_posts" value="&lt;div style=&quot;font-size:18px;font-weight:bold;text-align:center;padding:8px;background-color:#dcfce7;border-bottom:1px solid #86efac;&quot;&gt;blog_posts&lt;/div&gt;&lt;div style=&quot;padding:10px;line-height:1.8;&quot;&gt;PK &amp;nbsp; id : bigint&lt;br&gt;FK &amp;nbsp; user_id : bigint&lt;br&gt;title : varchar(150)&lt;br&gt;UQ &amp;nbsp; slug : varchar(255)&lt;br&gt;excerpt : text, nullable&lt;br&gt;content : longtext&lt;br&gt;cover_image_path : varchar(255), nullable&lt;br&gt;is_published : boolean, default false&lt;br&gt;created_at : timestamp, nullable&lt;br&gt;updated_at : timestamp, nullable&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4ade80;strokeWidth=2;align=left;verticalAlign=top;spacing=0;fontSize=13;fontColor=#1f2937;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="535" y="145" width="365" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="users-blog-posts" value="1 : N (menulis)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="users" target="blog_posts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="products" value="&lt;div style=&quot;font-size:18px;font-weight:bold;text-align:center;padding:8px;background-color:#fef3c7;border-bottom:1px solid #fbbf24;&quot;&gt;products&lt;/div&gt;&lt;div style=&quot;padding:10px;line-height:1.8;&quot;&gt;PK &amp;nbsp; id : bigint&lt;br&gt;UQ &amp;nbsp; slug : varchar(255), nullable&lt;br&gt;title : varchar(255)&lt;br&gt;stock : integer, legacy&lt;br&gt;description : text, nullable&lt;br&gt;details : longtext, nullable&lt;br&gt;image_path : varchar(255), nullable&lt;br&gt;is_published : boolean, default true&lt;br&gt;sort_order : unsigned integer&lt;br&gt;created_at : timestamp&lt;br&gt;updated_at : timestamp&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fbbf24;strokeWidth=2;align=left;verticalAlign=top;spacing=0;fontSize=13;fontColor=#1f2937;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="535" width="365" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="testimonials" value="&lt;div style=&quot;font-size:18px;font-weight:bold;text-align:center;padding:8px;background-color:#ede9fe;border-bottom:1px solid #c4b5fd;&quot;&gt;testimonials&lt;/div&gt;&lt;div style=&quot;padding:10px;line-height:1.8;&quot;&gt;PK &amp;nbsp; id : bigint&lt;br&gt;FK &amp;nbsp; user_id : bigint&lt;br&gt;FK &amp;nbsp; product_id : bigint, nullable&lt;br&gt;rating : unsigned tinyint&lt;br&gt;content : text&lt;br&gt;company : varchar(255), nullable&lt;br&gt;status : varchar, default pending&lt;br&gt;created_at : timestamp&lt;br&gt;updated_at : timestamp&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a78bfa;strokeWidth=2;align=left;verticalAlign=top;spacing=0;fontSize=13;fontColor=#1f2937;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="535" y="535" width="365" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="users-testimonials" value="1 : N (mengirim)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="users" target="testimonials">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="products-testimonials" value="0..1 : 0..N (untuk produk)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="products" target="testimonials">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Admin dibedakan melalui users.role. Testimoni menyimpan status pending/approved/rejected; produk opsional." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#7c2d12;fontSize=13;align=left;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="175" y="885" width="650" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

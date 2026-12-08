@@ -1087,6 +1087,16 @@ body {
     text-align: left;
 }
 
+.site-footer__information form {
+    margin: 0;
+}
+
+.site-footer__account {
+    color: #5c5c5c;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
 .site-footer__login:focus-visible {
     border-radius: 2px;
     outline: 2px solid #3984bf;

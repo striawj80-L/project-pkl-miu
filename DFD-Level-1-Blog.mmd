@@ -1,0 +1,66 @@
+flowchart LR
+    admin["ADMIN<br/>(Pengelola MIU)"]
+    user["PENGGUNA<br/>(Terautentikasi)"]
+    visitor["PENGUNJUNG"]
+
+    auth(("1.0<br/>Autentikasi Admin"))
+    manage(("2.0<br/>Kelola Produk dan Blog"))
+    submit(("3.0<br/>Kirim Testimoni"))
+    moderate(("4.0<br/>Moderasi Testimoni"))
+    publish(("5.0<br/>Tampilkan Konten Publik"))
+
+    users[("D1: users<br/>Data akun admin")]
+    posts[("D2: blog_posts<br/>Artikel dan status terbit")]
+    products[("D3: products<br/>Produk dan status tampil")]
+    testimonials[("D4: testimonials<br/>Rating, isi, dan status")]
+
+    admin -->|"Email dan password"| auth
+    auth -->|"Hasil autentikasi"| admin
+    users -->|"Data akun untuk verifikasi"| auth
+    auth -->|"Sesi admin"| manage
+    auth -->|"Sesi pengguna"| submit
+
+    admin -->|"Tambah, edit, hapus, terbitkan produk dan artikel"| manage
+    manage -->|"Daftar data dan status proses"| admin
+    manage -->|"Simpan atau ubah produk"| products
+    products -->|"Data produk untuk daftar/edit"| manage
+    manage -->|"Simpan atau ubah artikel"| posts
+    posts -->|"Data artikel untuk daftar/edit"| manage
+
+    user -->|"Rating, testimoni, produk terkait"| submit
+    submit -->|"Testimoni baru: pending"| testimonials
+    submit -->|"Konfirmasi menunggu moderasi"| user
+    admin -->|"Setujui atau tolak testimoni"| moderate
+    testimonials -->|"Testimoni menunggu ditinjau"| moderate
+    moderate -->|"Status approved/rejected"| testimonials
+    moderate -->|"Hasil moderasi"| admin
+
+    visitor -->|"Permintaan produk, artikel, dan testimoni"| publish
+    products -->|"Produk yang ditampilkan"| publish
+    posts -->|"Artikel terbit"| publish
+    testimonials -->|"Testimoni approved"| publish
+    publish -->|"Konten publik"| visitor
+
+    note["Testimoni baru berstatus pending; hanya status approved tampil untuk publik."]
+
+    classDef admin fill:#dbeafe,stroke:#60a5fa,stroke-width:2px,color:#1e3a8a
+    classDef visitor fill:#fef3c7,stroke:#fbbf24,stroke-width:2px,color:#78350f
+    classDef user fill:#ede9fe,stroke:#8b5cf6,stroke-width:2px,color:#4c1d95
+    classDef auth fill:#dbeafe,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a
+    classDef manage fill:#dcfce7,stroke:#22c55e,stroke-width:2px,color:#14532d
+    classDef submit fill:#ede9fe,stroke:#8b5cf6,stroke-width:2px,color:#4c1d95
+    classDef moderate fill:#ffedd5,stroke:#f97316,stroke-width:2px,color:#7c2d12
+    classDef publish fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#78350f
+    classDef data fill:#f0fdf4,stroke:#4ade80,stroke-width:2px,color:#14532d
+    classDef note fill:#fff7ed,stroke:#fb923c,color:#7c2d12
+
+    class admin admin
+    class visitor visitor
+    class user user
+    class auth auth
+    class manage manage
+    class submit submit
+    class moderate moderate
+    class publish publish
+    class users,posts,products,testimonials data
+    class note note
